@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0b;
+  --ink: #f6f3ec;
+  --gold: #d4af37;
+  --gold-light: #f1d48c;
+  --gold-deep: #8a6a1f;
+  --line: rgba(212, 175, 55, 0.14);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html.light {
+  --bg: #f8f6f1;
+  --ink: #171310;
+  --line: rgba(138, 106, 31, 0.18);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-playfair), serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: #0a0a0b;
+}
+
+/* Custom scrollbar — thin, gold */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-deep);
+}
+
+/* Facet-cut card, the site's recurring signature shape */
+.facet-card {
+  clip-path: polygon(
+    24px 0%,
+    calc(100% - 24px) 0%,
+    100% 24px,
+    100% calc(100% - 24px),
+    calc(100% - 24px) 100%,
+    24px 100%,
+    0% calc(100% - 24px),
+    0% 24px
+  );
+}
+
+.gold-text {
+  background: linear-gradient(
+    100deg,
+    var(--gold-deep) 0%,
+    var(--gold-light) 35%,
+    var(--gold) 55%,
+    var(--gold-light) 75%,
+    var(--gold-deep) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+/* hide default cursor on devices with fine pointer, luxury cursor takes over */
+@media (hover: hover) and (pointer: fine) {
+  .luxury-cursor-active {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
